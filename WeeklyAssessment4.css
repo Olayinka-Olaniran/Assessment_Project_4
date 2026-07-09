@@ -1,0 +1,193 @@
+ body{
+    max-width: 100%;
+    margin: 0%;
+    padding: 0%;
+    overflow-x: hidden;
+}
+
+h1{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0%;
+    padding: 5px 15px;
+}
+
+h3{
+    margin: 2% 1% 1% 0%;
+}
+
+#menu{
+    display: flex;
+    background: rgb(102, 102, 120);
+    flex-direction: row;
+    align-items: center;
+    margin: 0%;
+    padding: 0%;
+}
+#tabs{
+    text-align: left;
+    background: rgb(102, 102, 120);
+    margin: 0;
+    padding: 0;
+}
+#tabs ul{
+    display: flex; /* Removes the white-space gaps instantly */
+    flex-direction: row;
+    padding: 0%;
+    margin: 0%;
+}
+#tabs li{
+    display: inline-block;
+    padding: 0%;
+    margin: 0%;
+}
+#tabs button {
+    background: rgb(102, 102, 120);
+    padding: 10px 15px;
+    margin: 0px 0px;
+    border: none;
+    transition: 0.5s;
+}
+#tabs button:visited{
+    color: white;
+}
+#tabs button:hover {
+    background: rgb(86, 86, 132);
+    color: white;
+}
+#tabs li .is-active {
+    background: rgb(31, 31, 56);
+    color: white;
+}
+
+#search-records{
+    justify-self: end;
+    flex: 1;
+    text-align: right;
+    padding: 0% 5px;
+    margin: 0%;
+}
+#search-records input{
+    background: rgb(255, 255, 255);
+    padding: 5px 10px;
+    margin: 0%;
+    width: 250px;
+    border: none;
+    border-radius: 5px;
+}
+table{
+    width: "100%";
+    border: "2";
+    border-collapse: collapse;
+    border-color: black;
+    background: "lightgrey"
+}
+
+tr{
+    margin-left: 0%;
+}
+
+.t-input {
+    background: none;
+    border: none;
+    width: 98%;
+}
+
+.input {
+    background: none;
+    border: none;
+    width: 98%;
+}
+
+.input-update {
+    background: none;
+    border: none;
+    width: 98%;
+}
+
+.record-button{
+    background: rgb(188, 212, 236);
+    border: none;
+    width: 100%;
+
+}
+
+.record-button :hover{
+    background: lightslategray;
+}
+
+#clear{
+    text-align: right;
+    padding: 0% 5px;
+    margin: 0%;
+}
+
+#clear button{
+    padding: 0px 20px;
+    margin: 0%;
+}
+
+.close-wrap {
+    display: flex;
+    justify-content: center; /* Centers the h1 completely */
+    align-items: center;
+    position: relative; 
+    padding: 10px 0%;
+}
+#report-border{
+    width: 70%;
+    border: solid;
+    margin: 1% 15%;
+}
+.close-wrap button {
+    position: absolute;    /* Pulls the button out of the normal text flow */
+    top: 0px;              /* Adjusts distance from the top border */
+    right: 0px;            /* Snaps it precisely to the right edge */
+    width: 25px;
+    height: 25px;
+    background-color: red; 
+    color: white;
+    cursor: pointer;
+}
+
+/* Specific button hover style (instead of triggering on the whole wrap) */
+.close-wrap button:hover {
+    background: rgb(118, 1, 1);
+}
+
+.close-wrap h1 {
+    margin: 0;
+    text-align: center;
+}
+
+p{
+  position: relative;
+  background: white;
+  margin:10px 10px 0px 0px;
+
+}
+
+#name{
+  width: 70%;
+  margin: 0% 40px;
+}
+
+#stu-age{
+  width: 25%;
+  margin: 0% 30px;
+}
+
+#remark-hr{
+  width: 70%;
+  margin: 0%;
+}
+
+#for-closing{
+    margin: 1% 1% 2% 1%;
+}
+
+#generated-table-output{
+    margin: 0% 0% 1% 1%;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+
+        <title>Student Record System</title>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="stylesheet" href="WeeklyAssessment4.css">
+
+    </head>
+
+    <body>
+
+        <h1>Student Record System</h1>
+
+        <div id="menu">
+            <div id="tabs">
+            <ul>
+                <li><button id="records-tab" class="is-active"><strong>Student Records</strong></button></li>
+                <li><button id="reports-tab"><strong>Student Reports</strong></button></li>
+            </ul>
+            </div>
+            <div id="search-records">
+                <search id="search-records-input">
+                    <input type="text" id="search-input" placeholder="Search Student Name...">
+                </search>
+            </div>
+        </div>
+
+     <div id="record-student-data">
+        <form id="record">
+            <table width = "100%" border="1" background-color = "lightgrey" id="records-table">
+                <caption><h3>STUDENT RECORDS</h3></caption>
+                <tr>
+                    <th width = "50">S/N</th>
+                    <th width = "200">Student Name</th>
+                    <th width = "50">Age</th>
+                    <th width = "50">English<br>
+                            (100)</th>
+                    <th width = "50">Maths<br>
+                            (100)</th>
+                    <th width = "50">Physics<br>
+                            (100)</th>
+                    <th width = "50">Chemistry<br>
+                            (100)</th>
+                    <th width = "50">Biology<br>
+                            (100)</th>
+                    <th width = "50">Total score<br>
+                            (500)
+                    <th width = "50">Avg Score<br>
+                            (100)</th>
+                    <th width = "50"></th>
+                </tr>
+
+                <tr class="update-records">
+                    <td></td>
+                    <td><input type="name" id="student-name" placeholder="Student Name..." class="input skip" required></td>
+                    <td><input type="number" min = "1" id="age" class="input" required></td>
+                    <td><input type="number" min = "1" id="english" class="input" value="0"></td>
+                    <td><input type="number" min = "1" id="maths" class="input" value="0"></td>
+                    <td><input type="number" min = "1" id="physics" class="input" value="0"></td>
+                    <td><input type="number" min = "1" id="chemistry" class="input" value="0"></td>
+                    <td><input type="number" min = "1" id="biology" class="input" value="0"></td>
+                    <td></td>
+                    <td></td>
+                    <td><button type="submit" class="record-button">Record</button></td>
+                </tr>
+            </table>
+        </form>
+
+        <div  id="clear"> <button>Clear</button> </div>
+
+        </div>
+
+        <div id="display-student-reportcard" hidden>
+
+            <div>
+
+                <label for="student-names"><b>Generate Student Report Card for:</b></label>
+                <select id="student-names" placeholder = "Student Names">
+                <option id = "placeholder" class ="placeholder">Student Name...</option>
+                </select>
+                <button id="generate-report">Generate</button>
+
+            </div>
+
+            <div id="report-border">
+
+                <div id="generated-report-output" class="close-wrap"> 
+
+                    <h1>REPORT CARD</h1>
+
+                    <button id="close">X</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script src="WeeklyAssessment4.js"></script>
+
+    </body>
+</html>

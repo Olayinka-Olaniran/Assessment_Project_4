@@ -1,6 +1,6 @@
 const record = document.getElementById("record")
 const recordWrap = document.getElementById("record-student-data")
-const reportWrap = document.getElementById("display-student-reportcard")
+const reportWrap = document.getElementById("display-student-report-card")
 const recordsTab = document.getElementById("records-tab")
 const reportsTab = document.getElementById("reports-tab")
 const clear = document.getElementById("clear")
@@ -9,9 +9,9 @@ const reportBorder = document.getElementById("report-border")
 const generate = document.getElementById("generate-report")
 const closeGeneratedOutput = document.getElementById("close")
 
-//Assissted Listener For Restricting Inputs
+//Assisted Listener For Restricting Inputs
 document.addEventListener("input", () => {
-  // Find all inputs with the target classes (icluding later added classes)
+  // Find all inputs with the target classes (including later added classes)
   const scoreInputs = document.querySelectorAll(".input, .input-update") 
   scoreInputs.forEach(input => {
     if (input.classList.contains('skip')) {
@@ -35,14 +35,18 @@ document.addEventListener("input", () => {
     });
   });
 });
-//Assissted Listener For Restricting Inputs
+//Assisted Listener For Restricting Inputs
 
-//Recoeds A Row After It Has Been Inputed
-function recordStudenData (e){
+//Records A Row After It Has Been Inputted
+function recordStudentData (e){
 e.preventDefault()
 const studentData = Array.from(document.querySelectorAll(".input"))
 const recordNumber = recordWrap.querySelectorAll('.record').length + 1;
 const targetRecordLocation = document.querySelector(`.update-records`);
+for (let i = 1; i < studentData.length; i++) {
+if(studentData[i].value[0] == 0 && studentData[i].value.length > 1){
+  studentData[i].value = studentData[i].value.slice(1)
+}}
 const HTMLString = `<tr class = "record record-${recordNumber}">
                     <td>${recordNumber}</td>
                     <td class = "records-info">${studentData[0].value}</td>
@@ -77,7 +81,7 @@ studentData[4].value = "0"
 studentData[5].value = "0"
 studentData[6].value = "0"
 }
-//Recoeds A Row After It Has Been Inputed
+//Records A Row After It Has Been Inputted
 
 //Converting A Row To An Editable Format
 function updateStudentData(e){
@@ -115,6 +119,10 @@ function saveUpdate(e){
     // 3. Target the specific row belonging to this index
 const targetRecordLocation = document.querySelector(`.record-${clickedUpdateBtnIndex}`);
 const studentData = Array.from(targetRecordLocation.querySelectorAll(".input-update"))
+for (let i = 1; i < studentData.length; i++) {
+if(studentData[i].value[0] == 0 && studentData[i].value.length > 1){
+  studentData[i].value = studentData[i].value.slice(1)
+}}
 const HTMLString = `<tr class = "record record-${clickedUpdateBtnIndex}">
                     <td>${clickedUpdateBtnIndex}</td>
                     <td class = "records-info">${studentData[0].value}</td>
@@ -148,8 +156,8 @@ function deleteStudentData(e){
   e.preventDefault()
 const recordNumber = recordWrap.querySelectorAll('.record').length;
 if (recordNumber === 0) return;
-const targetdeleteLocation = document.querySelector(`.record-${recordNumber}`);
-targetdeleteLocation.outerHTML = ""; 
+const targetDeleteLocation = document.querySelector(`.record-${recordNumber}`);
+targetDeleteLocation.outerHTML = ""; 
 
   let placeholder = document.getElementById("placeholder")
   const optionsLocation = document.querySelector(`.opt-${recordNumber}`);  
@@ -199,8 +207,8 @@ firstVisibleOption ? firstVisibleOption.selected = true : studentNames[0].select
 }
   //Searching For A Student In The Records
 
-//Generating A Students Report Card With The Recorde Info
-function genrateReport(e){
+//Generating A Students Report Card With The Recorded Info
+function generateReport(e){
 e.preventDefault()
 const forClosing = document.getElementById("for-closing")
 if (forClosing){
@@ -302,7 +310,7 @@ const generateOutputHTML = `<div id = "for-closing">
   reportBorder.insertAdjacentHTML('beforeend', generateOutputHTML);
     }
    
-//Generating A Students Report Card With The Recorde Info
+//Generating A Students Report Card With The Recorded Info
 searchInput.addEventListener("input", searchStudentData)
 recordsTab.addEventListener("click", () => {
     recordWrap.hidden = false
@@ -316,9 +324,9 @@ reportsTab.addEventListener("click", () => {
     recordWrap.hidden = true
     reportsTab.classList.add("is-active")
 })
-record.addEventListener("submit", recordStudenData)
+record.addEventListener("submit", recordStudentData)
 clear.addEventListener("click", deleteStudentData)
-generate.addEventListener("click", genrateReport)
+generate.addEventListener("click", generateReport)
 
 closeGeneratedOutput.addEventListener("click", () => {
   const forClosing = document.getElementById("for-closing")
@@ -330,9 +338,9 @@ if (forClosing){
 
 
 //search bar idea; give all records a universal class, 
-// call them into an array with array.from....querysele..., 
+// call them into an array with array.from....querySelector., 
 // use regex to match their inner text and add hidden = true if no match is found
-//also use input listener so the display responds well and you can disablr the searc when it is empty
+//also use input listener so the display responds well and you can disable the search when it is empty
 
 /*For selecting only a specific if the listener was delegated to a parent tag 
 (was used to try to avoid button automatic submission) =>

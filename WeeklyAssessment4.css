@@ -1,193 +1,523 @@
- body{
+/* ===========================================================
+   STUDENT RECORD SYSTEM — REPLACEMENT CSS
+   -----------------------------------------------------------
+   Targets the exact HTML and JS as written — no HTML/JS changes needed.
+   Visual theme: an official school register — structured, clear, institutional.
+   =========================================================== */
+
+/* -----------------------------------------------------------
+   CSS VARIABLES
+   Palette drawn from the register/academic world:
+   deep navy = authority, warm amber = highlight, off-white = paper
+   ----------------------------------------------------------- */
+:root {
+    --navy:        #1a2744;   /* primary dark — page header, active tab, table header */
+    --navy-mid:    #243358;   /* secondary dark — menu bar, hover states */
+    --navy-light:  #2e4070;   /* tertiary — tab hover */
+    --amber:       #e6952a;   /* accent — record button, active accents */
+    --amber-light: #f5b454;   /* lighter amber for hover */
+    --paper:       #f7f6f2;   /* off-white "paper" page background */
+    --paper-row:   #eef0f5;   /* alternating table row tint */
+    --ink:         #1a2744;   /* body text */
+    --ink-mid:     #3a4460;   /* secondary text */
+    --border:      #c5cad8;   /* table borders, dividers */
+    --input-bg:    #ffffff;   /* input fields */
+    --danger:      #c0392b;   /* close / danger button */
+    --danger-hover:#a02520;
+    --clear:       #e8ecf4;   /* clear button */
+    --clear-hover: #d0d6e8;
+    --radius:      6px;
+    --shadow-sm:   0 1px 4px rgba(26,39,68,0.10);
+    --shadow-md:   0 4px 18px rgba(26,39,68,0.13);
+}
+
+/* -----------------------------------------------------------
+   RESET / BASE
+   ----------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box; /* padding and border included in width/height */
+}
+
+html, body {
     max-width: 100%;
-    margin: 0%;
-    padding: 0%;
+    margin: 0;
+    padding: 0;
     overflow-x: hidden;
 }
 
-h1{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0%;
-    padding: 5px 15px;
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
 }
 
-h3{
-    margin: 2% 1% 1% 0%;
+/* -----------------------------------------------------------
+   PAGE HEADER — the signature element:
+   a deep navy band that reads like the spine of an official register
+   ----------------------------------------------------------- */
+h1 {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 18px 24px;
+    background: var(--navy);
+    color: #fff;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    /* subtle left amber rule — the "spine" detail that makes this feel like a register */
+    border-left: 5px solid var(--amber);
 }
 
-#menu{
-    display: flex;
-    background: rgb(102, 102, 120);
-    flex-direction: row;
-    align-items: center;
-    margin: 0%;
-    padding: 0%;
+h3 {
+    margin: 0 0 6px 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
 }
-#tabs{
-    text-align: left;
-    background: rgb(102, 102, 120);
+
+/* -----------------------------------------------------------
+   MENU BAR (tabs + search)
+   ----------------------------------------------------------- */
+#menu {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background: var(--navy-mid);
+    margin: 0;
+    padding: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Tabs --- */
+#tabs {
     margin: 0;
     padding: 0;
 }
-#tabs ul{
-    display: flex; /* Removes the white-space gaps instantly */
+
+#tabs ul {
+    display: flex;
     flex-direction: row;
-    padding: 0%;
-    margin: 0%;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
 }
-#tabs li{
-    display: inline-block;
-    padding: 0%;
-    margin: 0%;
+
+#tabs li {
+    display: flex;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
 }
+
 #tabs button {
-    background: rgb(102, 102, 120);
-    padding: 10px 15px;
-    margin: 0px 0px;
+    background: transparent;
+    color: #b8c4dc;         /* muted on inactive */
+    padding: 12px 20px;
+    margin: 0;
     border: none;
-    transition: 0.5s;
+    border-bottom: 3px solid transparent; /* space reserved for active indicator */
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
 }
-#tabs button:visited{
-    color: white;
-}
+
 #tabs button:hover {
-    background: rgb(86, 86, 132);
-    color: white;
+    background: var(--navy-light);
+    color: #fff;
 }
+
+/* Active tab: white text + amber underline = clear "you are here" signal */
 #tabs li .is-active {
-    background: rgb(31, 31, 56);
-    color: white;
+    background: var(--navy);
+    color: #fff;
+    border-bottom: 3px solid var(--amber);
 }
 
-#search-records{
-    justify-self: end;
-    flex: 1;
-    text-align: right;
-    padding: 0% 5px;
-    margin: 0%;
-}
-#search-records input{
-    background: rgb(255, 255, 255);
-    padding: 5px 10px;
-    margin: 0%;
-    width: 250px;
-    border: none;
-    border-radius: 5px;
-}
-table{
-    width: "100%";
-    border: "2";
-    border-collapse: collapse;
-    border-color: black;
-    background: "lightgrey"
+/* --- Search bar --- */
+#search-records {
+    flex: 1;                    /* pushes search to the right side */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 16px;
 }
 
-tr{
-    margin-left: 0%;
+#search-records input {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 7px 14px;
+    width: clamp(160px, 25vw, 260px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: var(--radius);
+    font-size: 0.88rem;
+    outline: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.t-input {
-    background: none;
-    border: none;
-    width: 98%;
+#search-records input::placeholder { color: #a0aec0; }
+
+#search-records input:focus {
+    background: rgba(255,255,255,0.2);
+    border-color: var(--amber);
 }
 
-.input {
-    background: none;
-    border: none;
-    width: 98%;
+/* -----------------------------------------------------------
+   RECORDS SECTION WRAPPER
+   ----------------------------------------------------------- */
+#record-student-data {
+    padding: 20px 20px 8px;
 }
 
-.input-update {
-    background: none;
-    border: none;
-    width: 98%;
-}
-
-.record-button{
-    background: rgb(188, 212, 236);
-    border: none;
+/* -----------------------------------------------------------
+   TABLE — the core data surface
+   Feels like a ruled register page: clear borders, alternating rows
+   ----------------------------------------------------------- */
+table {
     width: 100%;
-
+    border-collapse: collapse;  /* merges adjacent cell borders into one clean line */
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.88rem;
 }
 
-.record-button :hover{
-    background: lightslategray;
+caption {
+    caption-side: top;
+    padding: 10px 0 4px;
+    text-align: center;
 }
 
-#clear{
-    text-align: right;
-    padding: 0% 5px;
-    margin: 0%;
+caption h3 {
+    margin: 0;
 }
 
-#clear button{
-    padding: 0px 20px;
-    margin: 0%;
+/* Header row — dark navy, white text: authority and clarity */
+thead tr th,
+table tr:first-child th {
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    padding: 10px 6px;
+    border: 1px solid var(--navy-light);
 }
 
+/* Data rows */
+tr {
+    transition: background 0.12s ease;
+}
+
+/* Alternating row tint — like lined register paper */
+tbody tr:nth-child(even),
+#records-table tr:nth-child(even) {
+    background: var(--paper-row);
+}
+
+tbody tr:hover,
+#records-table tr:not(:first-child):hover {
+    background: #e4e8f5;    /* subtle highlight so you can track which row you're on */
+}
+
+td, th {
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Left-align name column for readability */
+td:nth-child(2) {
+    text-align: left;
+    padding-left: 10px;
+}
+
+/* -----------------------------------------------------------
+   TABLE INPUTS (entry row)
+   Look like part of the table, not floating fields
+   ----------------------------------------------------------- */
+.input,
+.input-update {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--border); /* underline-only = low visual noise */
+    width: 98%;
+    padding: 4px 3px 4px 20px;
+    font-size: 0.88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease;
+    text-align: center;
+}
+
+.input:focus,
+.input-update:focus {
+    border-bottom-color: var(--amber); /* amber focus line = on-brand, visible */
+    background: rgba(230, 149, 42, 0.06);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Name input left-aligned (matches td treatment above) */
+#student-name { text-align: left; }
+
+/* -----------------------------------------------------------
+   BUTTONS
+   ----------------------------------------------------------- */
+
+/* Record / Update / Save — inline table actions */
+.record-button {
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    width: 100%;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.08s ease;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.18); /* subtle depth */
+}
+
+.record-button:hover  { background: var(--amber-light); }
+.record-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+/* Clear button — below the table, right-aligned */
+#clear {
+    display: flex;
+    justify-content: flex-end;
+    padding: 6px 0 0;
+    margin: 0;
+}
+
+#clear button {
+    background: var(--clear);
+    color: var(--ink-mid);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+#clear button:hover { background: var(--clear-hover); }
+
+/* -----------------------------------------------------------
+   REPORTS TAB
+   ----------------------------------------------------------- */
+#display-student-report-card {
+    padding: 20px;
+}
+
+/* Select + generate row */
+#display-student-report-card > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+#display-student-report-card label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    white-space: nowrap;
+}
+
+#student-names {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: #fff;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    min-width: 180px;
+}
+
+#student-names:focus { border-color: var(--amber); }
+
+#generate-report {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 7px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+#generate-report:hover { background: var(--navy-mid); }
+
+/* -----------------------------------------------------------
+   REPORT CARD OUTPUT BORDER
+   ----------------------------------------------------------- */
+#report-border {
+    width: min(90%, 680px);    /* responsive — not fixed 70% that clips on phones */
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+/* --- Report card header (REPORT CARD + X button) --- */
 .close-wrap {
     display: flex;
-    justify-content: center; /* Centers the h1 completely */
     align-items: center;
-    position: relative; 
-    padding: 10px 0%;
-}
-#report-border{
-    width: 70%;
-    border: solid;
-    margin: 1% 15%;
-}
-.close-wrap button {
-    position: absolute;    /* Pulls the button out of the normal text flow */
-    top: 0px;              /* Adjusts distance from the top border */
-    right: 0px;            /* Snaps it precisely to the right edge */
-    width: 25px;
-    height: 25px;
-    background-color: red; 
-    color: white;
-    cursor: pointer;
-}
-
-/* Specific button hover style (instead of triggering on the whole wrap) */
-.close-wrap button:hover {
-    background: rgb(118, 1, 1);
+    position: relative;
+    padding: 14px 20px;
+    background: var(--navy);   /* matches page header — looks like an official document top */
+    border-bottom: 3px solid var(--amber);
 }
 
 .close-wrap h1 {
     margin: 0;
+    color: #fff;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    letter-spacing: 0.06em;
     text-align: center;
 }
 
-p{
-  position: relative;
-  background: white;
-  margin:10px 10px 0px 0px;
-
+.close-wrap button {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);  /* properly vertically centres the X in the header */
+    width: 28px;
+    height: 28px;
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-radius: 50%;     /* circular close button */
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-#name{
-  width: 70%;
-  margin: 0% 40px;
+.close-wrap button:hover {
+    background: var(--danger-hover);
+    transform: translateY(-50%) scale(1.08);
 }
 
-#stu-age{
-  width: 25%;
-  margin: 0% 30px;
+/* --- Generated report content --- */
+#for-closing {
+    padding: 16px 20px 20px;
 }
 
-#remark-hr{
-  width: 70%;
-  margin: 0%;
+/* Student name / age paragraphs */
+#for-closing p {
+    position: relative;
+    background: transparent;
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: var(--ink);
 }
 
-#for-closing{
-    margin: 1% 1% 2% 1%;
+/* Hide the inline <hr> elements the JS injects after name/age —
+   they break the paragraph flow and add no useful structure */
+#name,
+#stu-age { display: none; }
+
+/* Grades table inside report card */
+#generated-table-output {
+    width: 98%;
+    margin: 8px auto 12px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
 }
 
-#generated-table-output{
-    margin: 0% 0% 1% 1%;
+#generated-table-output th {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+#generated-table-output td {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+#generated-table-output tr:nth-child(even) td {
+    background: var(--paper-row);
+}
+
+/* Remark section */
+#for-closing h3 {
+    margin: 14px 0 4px;
+    font-size: 0.82rem;
+}
+
+#remark-hr {
+    width: 100%;
+    border: none;
+    border-top: 1.5px solid var(--amber); /* amber rule = visual break before the remark */
+    margin: 0 0 8px 0;
+}
+
+#for-closing > p:last-child {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    margin: 0;
+}
+
+/* -----------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   ----------------------------------------------------------- */
+
+/* Tablet: tighten padding, allow table to scroll if needed */
+@media (max-width: 768px) {
+    #record-student-data,
+    #display-student-report-card { padding: 12px; }
+
+    /* Horizontal scroll on the data table — better than squeezing columns */
+    form#record { overflow-x: auto; }
+
+    #report-border { width: 100%; }
+
+    #search-records input { width: 140px; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    h1 { padding: 14px 16px; }
+
+    #tabs button { padding: 10px 12px; font-size: 0.82rem; }
+
+    #display-student-report-card > div:first-child { flex-direction: column; align-items: flex-start; }
 }

@@ -18,8 +18,15 @@ document.addEventListener("input", () => {
         return; // Stops execution for this item only; moves to next item
     }
     // 1. Attach the HTML min/max attributes dynamically
-    input.setAttribute("min", "0");
-    input.setAttribute("max", "100");
+    if(!input.classList.contains('set-age')){
+      input.setAttribute("min", "0");
+      input.setAttribute("max", "100");
+    }
+
+    if(input.classList.contains('set-age')){
+      input.setAttribute("min", "1");
+      input.setAttribute("max", "200");
+    }
     // 2. Block 'e', 'E', '+', and '-' keys
     input.addEventListener("keydown", (event) => {
       if (["e", "E", "+", "-"].includes(event.key)) {
@@ -30,8 +37,16 @@ document.addEventListener("input", () => {
     input.addEventListener("input", () => {
       let value = parseInt(input.value);
       
+    if(!input.classList.contains('set-age')){
       if (value > 100) input.value = 100;
-      if (value < 0) input.value = 0;
+      if (value <= 0) input.value = 0;
+    }
+
+    if(input.classList.contains('set-age')){
+      if (value > 200) input.value = 200;
+      if (value < 1) input.value = 1;
+    }
+
     });
   });
 });
@@ -96,7 +111,7 @@ function updateStudentData(e){
     targetRow.innerHTML = `
                     <td>${clickedUpdateBtnIndex}</td>
                     <td><input type="name" id="student-name" class="skip input-update" required value = "${studentData[0].textContent}"></td>
-                    <td><input type="number" min = "1" id="age" class="input-update" required value = "${studentData[1].textContent}"></td>
+                    <td><input type="number" min = "1" id="age" class="set-age input-update" required value = "${studentData[1].textContent}"></td>
                     <td><input type="number" min = "1" id="english" class="input-update" value="${studentData[2].textContent}"></td>
                     <td><input type="number" min = "1" id="maths" class="input-update" value="${studentData[3].textContent}"></td>
                     <td><input type="number" min = "1" id="physics" class="input-update" value="${studentData[4].textContent}"></td>
@@ -189,7 +204,7 @@ function searchStudentData(e){
     }
     const targetRow = document.querySelector(`.record-${optionIndex}`);
     const studentData = Array.from(targetRow.querySelectorAll(".records-info"))
-    filterValue = studentData[0].textContent.toLowerCase()
+    let filterValue = studentData[0].textContent.toLowerCase()
     if (filterValue.includes(searchValue)) {
       targetRow.hidden = false;
       option.hidden = false;
@@ -203,8 +218,14 @@ function searchStudentData(e){
   }
 })
 const firstVisibleOption = studentNames.find(option => option.hidden == false && option.classList.contains('placeholder') == false)
-firstVisibleOption ? firstVisibleOption.selected = true : studentNames[0].selected = true
-}
+let placeholder = document.getElementById("placeholder")
+if(firstVisibleOption){
+  firstVisibleOption.selected = true
+  placeholder.hidden = true
+} else{
+  placeholder.hidden = false
+  placeholder.selected = true
+}}
   //Searching For A Student In The Records
 
 //Generating A Students Report Card With The Recorded Info

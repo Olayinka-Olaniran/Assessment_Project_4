@@ -58,12 +58,12 @@
                 <tr class="update-records">
                     <td></td>
                     <td><input type="name" id="student-name" placeholder="Student Name..." class="input skip" required></td>
-                    <td><input type="number" min = "1" id="age" class="input" required></td>
-                    <td><input type="number" min = "1" id="english" class="input" value="0"></td>
-                    <td><input type="number" min = "1" id="maths" class="input" value="0"></td>
-                    <td><input type="number" min = "1" id="physics" class="input" value="0"></td>
-                    <td><input type="number" min = "1" id="chemistry" class="input" value="0"></td>
-                    <td><input type="number" min = "1" id="biology" class="input" value="0"></td>
+                    <td><input type="number" id="age" class="input set-age" required></td>
+                    <td><input type="number" id="english" class="input" value="0"></td>
+                    <td><input type="number" id="maths" class="input" value="0"></td>
+                    <td><input type="number" id="physics" class="input" value="0"></td>
+                    <td><input type="number" id="chemistry" class="input" value="0"></td>
+                    <td><input type="number" id="biology" class="input" value="0"></td>
                     <td></td>
                     <td></td>
                     <td><button type="submit" class="record-button">Record</button></td>
@@ -81,7 +81,7 @@
 
                 <label for="student-names"><b>Generate Student Report Card for:</b></label>
                 <select id="student-names" placeholder = "Student Names">
-                <option id = "placeholder" class ="placeholder">Student Name...</option>
+                <option id = "placeholder" class ="placeholder">Student Names...</option>
                 </select>
                 <button id="generate-report">Generate</button>
 

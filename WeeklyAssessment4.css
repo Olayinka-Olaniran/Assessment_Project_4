@@ -237,6 +237,10 @@ td, th {
     border: 1px solid var(--border);
     text-align: center;
     vertical-align: middle;
+    overflow-wrap: break-word; /* Forces long strings to wrap to the next line */
+
+  /* Optional: Ensures the table cell obeys wrapping rules */
+  word-break: break-word;
 }
 
 /* Left-align name column for readability */

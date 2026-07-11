@@ -3,7 +3,7 @@ const recordWrap = document.getElementById("record-student-data")
 const reportWrap = document.getElementById("display-student-report-card")
 const recordsTab = document.getElementById("records-tab")
 const reportsTab = document.getElementById("reports-tab")
-const clear = document.getElementById("clear")
+const clear = document.getElementById("clear-btn")
 const searchInput = document.getElementById("search-input")
 const reportBorder = document.getElementById("report-border")
 const generate = document.getElementById("generate-report")
@@ -110,7 +110,7 @@ function updateStudentData(e){
     const studentData = Array.from(targetRow.querySelectorAll(".records-info"))
     targetRow.innerHTML = `
                     <td>${clickedUpdateBtnIndex}</td>
-                    <td><input type="name" id="student-name" class="skip input-update" required value = "${studentData[0].textContent}"></td>
+                    <td><input type="name" maxlength="100" id="student-name" class="skip input-update" required value = "${studentData[0].textContent}"></td>
                     <td><input type="number" min = "1" id="age" class="set-age input-update" required value = "${studentData[1].textContent}"></td>
                     <td><input type="number" min = "1" id="english" class="input-update" value="${studentData[2].textContent}"></td>
                     <td><input type="number" min = "1" id="maths" class="input-update" value="${studentData[3].textContent}"></td>

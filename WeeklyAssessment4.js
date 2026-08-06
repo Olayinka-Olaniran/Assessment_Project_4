@@ -242,6 +242,10 @@ if (forClosing){
         return; // Stops execution for this item only; moves to next item
     }
     const targetRow = document.querySelector(`.record-${currIndex}`);
+  if(targetRow.querySelector(`#save-${currIndex}`)){
+    reportBorder.insertAdjacentHTML('beforeend', "<div id = 'for-closing'><p id = 'save-warning'>Please save the changes made to this record before generating a report.</p></div>");
+    return; // Stops execution for this item only; moves to next item
+  }
     const studentData = Array.from(targetRow.querySelectorAll(".records-info"))
     const gradedScores = []
     const studentDataInfoArr = []
@@ -380,3 +384,5 @@ if (forClosing){
   //buttonEl.parentElement.remove() 
   // works on the parent of a tag e.g 
   // using it for <button> in <p><button></button></p> affects <p>
+
+  /*If the user forgets to save after clicking update, it causes an error when they try to generate a report*/
